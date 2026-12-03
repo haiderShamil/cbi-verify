@@ -2,359 +2,305 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>التحقق الأمني - مكتب التصاريح</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نظام التحقق الأمني الإلكتروني - البنك المركزي العراقي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0e2238;
+      --orange: #e07a48;
+      --bg: #f1f5f9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: #e2e8f0;
-      padding: 12px;
+      background: var(--bg);
+      color: #0f172a;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-start;
+      padding: 16px;
     }
-    .card {
-      background: #ffffff;
+
+    .verify-card {
       width: 100%;
       max-width: 480px;
+      background: #ffffff;
       border-radius: 18px;
       overflow: hidden;
-      box-shadow: 0 14px 34px rgba(14, 34, 56, 0.16);
+      box-shadow: 0 14px 35px rgba(14, 34, 56, 0.14);
       border: 1px solid #cbd5e1;
     }
-    .official-header {
-      background: #0e2238;
+
+    .top-header {
+      background: var(--navy);
       color: #ffffff;
-      padding: 16px 16px 14px;
+      padding: 18px 16px;
       text-align: center;
-      border-bottom: 3px solid #e07a48;
-    }
-    .logo-wrap {
-      width: 66px;
-      height: 66px;
-      margin: 0 auto 8px;
-      border-radius: 50%;
-      background: #ffffff;
-      border: 2.5px solid #e07a48;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-    }
-    .logo-wrap img { width: 100%; height: 100%; object-fit: cover; }
-    .logo-fallback { color: #e07a48; font-weight: 900; font-size: 20px; }
-    .org-title { font-size: 16px; font-weight: 800; color: #f8fafc; line-height: 1.35; }
-    .org-sub { font-size: 13.5px; font-weight: 700; color: #fdba74; margin-top: 2px; }
-
-    .live-bar {
-      background: #162e49;
-      color: #ffffff;
-      padding: 9px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    .live-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: rgba(34, 197, 94, 0.2);
-      color: #86efac;
-      padding: 4px 11px;
-      border-radius: 20px;
-      font-weight: 800;
-      font-size: 13px;
-    }
-    .pulse {
-      width: 9px;
-      height: 9px;
-      background: #22c55e;
-      border-radius: 50%;
-      display: inline-block;
-      animation: blink 1s infinite;
-    }
-    @keyframes blink { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.3; transform: scale(0.85); } }
-    .clock-box {
-      font-family: monospace;
-      font-size: 15px;
-      font-weight: 800;
-      direction: ltr;
-      color: #fde68a;
-      letter-spacing: 0.4px;
+      border-bottom: 4px solid var(--orange);
     }
 
-    .banner {
-      background: #334155;
-      color: #ffffff;
-      padding: 17px 14px;
-      text-align: center;
-      font-size: 19.5px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .body { padding: 16px; }
-    .serial-strip {
-      background: #f1f5f9;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 10px 14px;
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 14.5px;
-      color: #334155;
-    }
-    .serial-strip strong { font-size: 17.5px; color: #0e2238; }
-
-    .auth-role-banner {
-      background: #eff6ff;
-      border: 1.5px solid #93c5fd;
-      color: #1e3a8a;
-      border-radius: 10px;
-      padding: 9px 12px;
-      margin-bottom: 8px;
-      text-align: center;
-      font-size: 15px;
-      font-weight: 800;
-    }
-
-    .row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 4px;
-      border-bottom: 1px dashed #cbd5e1;
-      font-size: 15.5px;
-    }
-    .row:last-child { border-bottom: none; }
-    .lbl { color: #475569; font-weight: 700; white-space: nowrap; }
-    .val { color: #0f172a; font-weight: 800; text-align: left; word-break: break-word; }
-
-    .company-badge {
-      background: #fff7ed;
-      color: #9a3412;
-      border: 1px solid #fdba74;
-      padding: 3px 10px;
-      border-radius: 7px;
-      font-size: 14.5px;
-      display: inline-block;
-    }
-    .plate-badge {
-      background: #0e2238;
-      color: #ffffff;
-      padding: 4px 11px;
-      border-radius: 7px;
-      font-size: 15px;
-      display: inline-block;
-    }
-    .expiry-badge {
-      border: 1.5px solid;
-      padding: 3px 11px;
-      border-radius: 7px;
-      font-size: 15.5px;
-      display: inline-block;
-    }
-    .scope-box {
-      margin-top: 8px;
-      background: #f0fdf4;
-      border: 1.5px solid #86efac;
-      color: #166534;
-      border-radius: 10px;
-      padding: 11px;
-      text-align: center;
-      font-size: 15px;
-      font-weight: 800;
-    }
-
-    .state-box {
-      text-align: center;
-      padding: 22px 10px;
-      color: #334155;
+    .top-header h1 {
       font-size: 16px;
-      line-height: 1.65;
+      font-weight: 800;
+      color: #fdba74;
     }
-    .spinner {
-      width: 34px;
-      height: 34px;
-      border: 4px solid #cbd5e1;
-      border-top-color: #0e2238;
-      border-radius: 50%;
-      margin: 0 auto 12px;
-      animation: spin 0.8s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
 
-    .btn-retry {
-      margin-top: 12px;
-      background: #0e2238;
-      color: #ffffff;
-      border: none;
-      padding: 9px 18px;
-      border-radius: 8px;
-      font-size: 14px;
+    .top-header h2 {
+      font-size: 14.5px;
       font-weight: 700;
-      cursor: pointer;
+      margin-top: 2px;
     }
 
-    .anti-ss-note {
-      background: #f8fafc;
-      color: #475569;
+    /* شريط مطابقة لون الباج الداخلي */
+    .badge-color-strip {
+      display: none;
+      padding: 12px 16px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.2px;
+    }
+
+    .badge-color-strip.visible { display: block; }
+    .strip-red    { background: #dc2626; }
+    .strip-yellow { background: #f59e0b; color: #111827; }
+    .strip-blue   { background: #2563eb; }
+    .strip-green  { background: #16a34a; }
+
+    .status-box {
+      padding: 18px 16px;
+      text-align: center;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .status-loading { background: #f8fafc; color: #334155; }
+    .status-valid   { background: #ecfdf5; color: #065f46; }
+    .status-invalid { background: #fef2f2; color: #991b1b; }
+
+    .status-icon {
+      font-size: 36px;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .status-title {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .status-sub {
       font-size: 12.5px;
       font-weight: 700;
+      margin-top: 3px;
+      opacity: 0.9;
+    }
+
+    .details-list {
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #e2e8f0;
+      font-size: 13.5px;
+    }
+
+    .info-row:last-child { border-bottom: none; }
+
+    .info-lbl {
+      color: #475569;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .info-val {
+      color: #0f172a;
+      font-weight: 800;
+      text-align: left;
+    }
+
+    .pill-highlight {
+      background: #eff6ff;
+      color: #1e3a8a;
+      border: 1px solid #93c5fd;
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+
+    .expiry-pill {
+      background: #fff7ed;
+      color: #c2410c;
+      border: 1px solid #fdba74;
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+
+    .footer-bar {
+      background: #f8fafc;
+      padding: 11px 16px;
       text-align: center;
-      padding: 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #64748b;
       border-top: 1px solid #e2e8f0;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="official-header">
-      <div class="logo-wrap" id="logo-box"><span class="logo-fallback">CBI</span></div>
-      <div class="org-title">مديرية شؤون الموارد البشرية</div>
-      <div class="org-sub">مكتب التصاريح الأمنية</div>
-    </div>
 
-    <div class="live-bar">
-      <span class="live-pill"><span class="pulse"></span> تحقق مباشر</span>
-      <span class="clock-box" id="live-clock">--:--:--</span>
-    </div>
-
-    <div class="banner" id="status-banner">⏳ جاري التحقق الأمني...</div>
-
-    <div class="body" id="card-body">
-      <div class="state-box">
-        <div class="spinner"></div>
-        <p>جاري مطابقة بيانات التخويل مع قاعدة البيانات...</p>
-      </div>
-    </div>
-
-    <div class="anti-ss-note">للتأكد من عدم استخدام صورة شاشة: راقب حركة الثواني أعلاه</div>
+<div class="verify-card">
+  <div class="top-header">
+    <h1>مديرية شؤون الموارد البشرية</h1>
+    <h2>مكتب التصاريح الأمنية — التحقق الإلكتروني</h2>
   </div>
 
-  <script>
-    const CLOUD_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwect0GzoyQN4Qi6K_SEtds5jPoBH5wyVqnE6dblw8IjSaLcFYJHOW7DkkQG0TelJLc/exec";
+  <!-- شريط لون الباج الداخلي -->
+  <div id="color-match-banner" class="badge-color-strip"></div>
 
-    function tickClock() {
-      const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, '0');
-      const d = String(now.getDate()).padStart(2, '0');
-      const hh = String(now.getHours()).padStart(2, '0');
-      const mm = String(now.getMinutes()).padStart(2, '0');
-      const ss = String(now.getSeconds()).padStart(2, '0');
-      document.getElementById('live-clock').textContent = `${y}/${m}/${d}  ${hh}:${mm}:${ss}`;
+  <!-- حالة الصلاحية -->
+  <div id="status-container" class="status-box status-loading">
+    <span class="status-icon" id="status-icon">⏳</span>
+    <div class="status-title" id="status-title">جاري التحقق من البيانات...</div>
+    <div class="status-sub" id="status-sub">يرجى الانتظار لحظات</div>
+  </div>
+
+  <!-- تفاصيل البطاقة -->
+  <div class="details-list" id="details-container" style="display:none;"></div>
+
+  <div class="footer-bar">
+    نظام التدقيق الأمني الفوري — البنك المركزي العراقي
+  </div>
+</div>
+
+<script>
+  const CLOUD_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwect0GzoyQN4Qi6K_SEtds5jPoBH5wyVqnE6dblw8IjSaLcFYJHOW7DkkQG0TelJLc/exec";
+
+  const COLOR_NAMES = {
+    red:    { label: 'أحمر', css: 'strip-red',    icon: '🟥' },
+    yellow: { label: 'أصفر', css: 'strip-yellow', icon: '🟨' },
+    blue:   { label: 'أزرق', css: 'strip-blue',   icon: '🟦' },
+    green:  { label: 'أخضر', css: 'strip-green',  icon: '🟩' }
+  };
+
+  function addRow(container, label, value, valueClass = '') {
+    if (!value) return;
+    const row = document.createElement('div');
+    row.className = 'info-row';
+    row.innerHTML = `
+      <span class="info-lbl">${label}</span>
+      <span class="info-val ${valueClass}">${value}</span>
+    `;
+    container.appendChild(row);
+  }
+
+  async function runVerification() {
+    const params = new URLSearchParams(window.location.search);
+    const serial = params.get('s') || params.get('serial') || '';
+    const hash   = params.get('h') || params.get('hash') || '';
+    const type   = params.get('t') || '';
+
+    const statusBox = document.getElementById('status-container');
+    const iconEl    = document.getElementById('status-icon');
+    const titleEl   = document.getElementById('status-title');
+    const subEl     = document.getElementById('status-sub');
+    const detailsEl = document.getElementById('details-container');
+    const bannerEl  = document.getElementById('color-match-banner');
+
+    if (!serial) {
+      statusBox.className = 'status-box status-invalid';
+      iconEl.textContent  = '❌';
+      titleEl.textContent = 'رابط تحقق غير مكتمل';
+      subEl.textContent   = 'لم يتم العثور على رمز البطاقة في الباركود';
+      return;
     }
-    tickClock();
-    setInterval(tickClock, 500);
 
-    function esc(str) {
-      return String(str || '').replace(/[&<>"']/g, c => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[c]));
-    }
+    try {
+      const url = `${CLOUD_WEB_APP_URL}?t=${encodeURIComponent(type)}&s=${encodeURIComponent(serial)}&h=${encodeURIComponent(hash)}`;
+      const res = await fetch(url);
+      const data = await res.json();
 
-    async function verifyPermit() {
-      const params = new URLSearchParams(window.location.search);
-      const serial = (params.get('s') || '').trim();
-      const hash = (params.get('h') || '').trim();
-
-      const banner = document.getElementById('status-banner');
-      const body = document.getElementById('card-body');
-
-      if (!serial || !hash) {
-        banner.style.background = '#dc2626';
-        banner.textContent = '🚫 رابط تحقق غير مكتمل';
-        body.innerHTML = `<div class="state-box"><p>يرجى مسح رمز الاستجابة السريعة (QR) المطبوع على بطاقة الدخول مباشرة.</p></div>`;
+      if (!data || !data.record) {
+        statusBox.className = 'status-box status-invalid';
+        iconEl.textContent  = '🚫';
+        titleEl.textContent = 'البطاقة غير مسجلة أو غير صالحة';
+        subEl.textContent   = data && data.message ? data.message : 'لا يوجد قيد مطابق في السجلات الرسمية';
         return;
       }
 
-      const apiBase = CLOUD_WEB_APP_URL.trim();
-      banner.style.background = '#334155';
-      banner.textContent = '⏳ جاري التحقق الأمني...';
-      body.innerHTML = `<div class="state-box"><div class="spinner"></div><p>جاري مطابقة بيانات التخويل مع قاعدة البيانات...</p></div>`;
+      const rec = data.record;
+      const isInternal = data.cardKind === 'internal' || rec.cardKind === 'internal';
 
-      try {
-        const sep = apiBase.includes('?') ? '&' : '?';
-        const url = `${apiBase}${sep}action=verify&s=${encodeURIComponent(serial)}&h=${encodeURIComponent(hash)}`;
-        const res = await fetch(url);
-        const data = await res.json();
-
-        if (data.logo) {
-          document.getElementById('logo-box').innerHTML = `<img src="${data.logo}" alt="Logo">`;
-        }
-
-        banner.style.background = data.statusColor || '#dc2626';
-        banner.textContent = `${data.statusIcon || ''} ${data.statusTitle || ''}`;
-
-        if (data.found && data.record) {
-          const r = data.record;
-          const companyRow = r.company ? `
-            <div class="row">
-              <span class="lbl">الجهة / الشركة</span>
-              <span class="val"><span class="company-badge">${esc(r.company)}</span></span>
-            </div>` : '';
-
-          const vehicleSection = (r.permitMode === 'vehicle' && (r.vehicle || r.plate)) ? `
-            ${r.vehicle ? `<div class="row"><span class="lbl">نوع العجلة</span><span class="val">${esc(r.vehicle)}</span></div>` : ''}
-            ${r.plate ? `<div class="row"><span class="lbl">رقم اللوحة</span><span class="val"><span class="plate-badge">${esc(r.plate)}${r.city ? ' - ' + esc(r.city) : ''}</span></span></div>` : ''}
-          ` : `
-            <div class="scope-box">نطاق التخويل: دخول أشخاص — مسموح بالدخول</div>
-          `;
-
-          body.innerHTML = `
-            <div class="serial-strip">
-              <span>رقم التخويل المعتمد</span>
-              <strong dir="ltr">${esc(r.serial)}</strong>
-            </div>
-            <div class="auth-role-banner">صفة التخويل: ${esc(r.nameLabel || 'مخول دخول')}</div>
-            <div class="row">
-              <span class="lbl">الاسم الكامل</span>
-              <span class="val">${esc(r.name)}</span>
-            </div>
-            ${companyRow}
-            <div class="row">
-              <span class="lbl">رقم الهوية / الباج</span>
-              <span class="val">${esc(r.id || 'حسب المستمسك الرسمي')}</span>
-            </div>
-            <div class="row">
-              <span class="lbl">تاريخ النفاذ</span>
-              <span class="val"><span class="expiry-badge" style="border-color:${data.statusColor}; color:${data.statusColor}; background:${data.statusBgSoft};">${esc(r.expiry)}</span></span>
-            </div>
-            ${vehicleSection}
-          `;
-        } else {
-          body.innerHTML = `
-            <div class="state-box">
-              <p>لم يتم العثور على بيانات مطابقة لهذا الرمز في قاعدة البيانات المعتمدة.</p>
-              <p style="font-size:13.5px; color:#64748b; margin-top:6px;">يرجى التحقق من بطاقة الدخول أو مراجعة مكتب التصاريح الأمنية.</p>
-            </div>
-          `;
-        }
-      } catch (err) {
-        banner.style.background = '#d97706';
-        banner.textContent = '⚠️ تعذر الاتصال بالشبكة';
-        body.innerHTML = `
-          <div class="state-box">
-            <p>تأكد من اتصال هاتف الاستعلامات بالإنترنت ثم أعد المحاولة.</p>
-            <button type="button" class="btn-retry" onclick="verifyPermit()">🔄 إعادة الفحص</button>
-          </div>
-        `;
+      // إظهار شريط لون الباج الداخلي في الأعلى للمطابقة البصرية عند البوابة
+      if (isInternal) {
+        const cInfo = COLOR_NAMES[rec.badgeColor] || COLOR_NAMES.yellow;
+        bannerEl.className = `badge-color-strip visible ${cInfo.css}`;
+        bannerEl.textContent = `${cInfo.icon} لون الباج الداخلي المعتمد: ${cInfo.label}`;
       }
-    }
 
-    verifyPermit();
-  </script>
+      if (data.valid) {
+        statusBox.className = 'status-box status-valid';
+        iconEl.textContent  = '✅';
+        titleEl.textContent = isInternal ? 'باج داخلي ساري — مسموح بالدخول' : 'تخويل دخول ساري — مسموح بالدخول';
+        subEl.textContent   = `رمز البطاقة: ${rec.serial}`;
+      } else {
+        statusBox.className = 'status-box status-invalid';
+        iconEl.textContent  = '⚠️';
+        titleEl.textContent = `البطاقة غير سارية (${data.status})`;
+        subEl.textContent   = `رمز البطاقة: ${rec.serial}`;
+      }
+
+      detailsEl.style.display = 'flex';
+      detailsEl.innerHTML = '';
+
+      if (isInternal) {
+        addRow(detailsEl, 'نوع البطاقة', `باج داخلي (${rec.permitType || 'مؤقت'})`, 'pill-highlight');
+        addRow(detailsEl, 'اسم الموظف', rec.employeeName);
+        addRow(detailsEl, 'التشكيل الإداري', rec.department);
+        addRow(detailsEl, rec.nameLabel || 'اسم السائق', rec.name);
+        addRow(detailsEl, 'المكان', rec.location);
+        addRow(detailsEl, 'الطابق', rec.floor);
+        addRow(detailsEl, 'المركبة', rec.vehicle);
+        addRow(detailsEl, 'لوحة العجلة', rec.plate);
+        addRow(detailsEl, 'تاريخ الإصدار', rec.issued);
+        addRow(detailsEl, 'تاريخ النفاذ', rec.expiry, 'expiry-pill');
+      } else {
+        addRow(detailsEl, 'نوع البطاقة', 'تخويل دخول رسمي (A6)', 'pill-highlight');
+        addRow(detailsEl, rec.nameLabel || 'مخول دخول', rec.name);
+        addRow(detailsEl, 'الجهة / الشركة', rec.company);
+        addRow(detailsEl, 'رقم الهوية / الباج', rec.id);
+        if (rec.vehicle || rec.plate) {
+          addRow(detailsEl, 'نوع العجلة', rec.vehicle);
+          addRow(detailsEl, 'رقم اللوحة', `${rec.plate || ''} ${rec.city ? '(' + rec.city + ')' : ''}`);
+        }
+        addRow(detailsEl, 'تاريخ الإصدار', rec.issued);
+        addRow(detailsEl, 'تاريخ النفاذ', rec.expiry, 'expiry-pill');
+      }
+    } catch (err) {
+      statusBox.className = 'status-box status-invalid';
+      iconEl.textContent  = '⚠️';
+      titleEl.textContent = 'تعذر الاتصال بقاعدة البيانات';
+      subEl.textContent   = 'تأكد من اتصال الهاتف بالإنترنت وأعد المحاولة';
+    }
+  }
+
+  window.onload = runVerification;
+</script>
+
 </body>
 </html>
