@@ -96,7 +96,6 @@
       border: 1px solid var(--border);
     }
 
-    /* شاشة القفل وإدخال الرمز */
     .lock-icon {
       width: 58px;
       height: 58px;
@@ -178,7 +177,6 @@
       display: none;
     }
 
-    /* شاشة عرض بيانات البطاقة */
     .status-banner {
       padding: 14px;
       border-radius: 12px;
@@ -263,12 +261,10 @@
     <span id="session-remaining-label">متبقي 36 ساعة</span>
   </div>
 
-  <!-- صندوق التحميل -->
   <div class="card" id="view-loading">
     <div class="loader">⏳ جاري التحقق من التصريح...</div>
   </div>
 
-  <!-- صندوق قفل الرمز الأسبوعي -->
   <div class="card" id="view-lock" style="display:none;">
     <div class="lock-icon">🔐</div>
     <div class="lock-heading">التحقق الميداني محمي برمز الوجبة</div>
@@ -280,7 +276,6 @@
     <div class="error-msg" id="lock-error-box"></div>
   </div>
 
-  <!-- صندوق نتيجة فحص البطاقة -->
   <div class="card" id="view-result" style="display:none;">
     <div id="result-banner" class="status-banner status-valid">
       <span class="big-state" id="result-state-title">✅ تصريح ساري المفعول</span>
@@ -308,6 +303,23 @@
   const badgeType = urlParams.get("t") || "external";
   const serialParam = urlParams.get("s") || "";
   const hashParam = urlParams.get("h") || "";
+
+  function cleanDateDisplay(val) {
+    if (!val) return "";
+    const str = String(val).trim();
+    const m = str.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/);
+    if (m) {
+      return `${m[1]}/${m[2].padStart(2, "0")}/${m[3].padStart(2, "0")}`;
+    }
+    const d = new Date(str);
+    if (!isNaN(d.getTime())) {
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      return `${yyyy}/${mm}/${dd}`;
+    }
+    return str;
+  }
 
   function showView(viewId) {
     document.getElementById("view-loading").style.display = viewId === "loading" ? "block" : "none";
@@ -385,7 +397,7 @@
       const info = raw ? JSON.parse(raw) : { count: 0, lockedUntil: 0 };
       info.count = (info.count || 0) + 1;
       if (info.count >= 5) {
-        info.lockedUntil = Date.now() + (10 * 60 * 1000); // قفل 10 دقائق بعد 5 محاولات خاطئة
+        info.lockedUntil = Date.now() + (10 * 60 * 1000);
         info.count = 0;
       }
       localStorage.setItem(ATTEMPTS_STORAGE_KEY, JSON.stringify(info));
@@ -490,6 +502,8 @@
     }
 
     const r = data.record || {};
+    const issuedClean = cleanDateDisplay(r.issued);
+    const expiryClean = cleanDateDisplay(r.expiry);
     const rows = [];
 
     if (data.badgeType === "internal") {
@@ -501,33 +515,34 @@
       colorBar.textContent = `🎨 لون الباج المعتمد: ${cMeta.label} (يجب مطابقته مع لون البطاقة)`;
 
       const locFull = [r.location, r.floor].filter(Boolean).join(" - ") || "—";
-      rows.push(["نوع البطاقة", "باج داخلي للعجلات"]);
-      rows.push(["رمز التصريح", r.serial]);
-      rows.push([r.nameLabel || "اسم السائق", r.name]);
-      if (r.employeeName) rows.push(["اسم الموظف", r.employeeName]);
-      if (r.department) rows.push(["التشكيل الإداري", r.department]);
-      rows.push(["التصريح / الموقع", r.permitType || locFull]);
-      if (r.location && r.permitType === "مؤقت") rows.push(["الموقع المسجل", locFull]);
-      rows.push(["العجلة", r.vehicle || "—"]);
-      rows.push(["لوحة العجلة", r.plate || "—"]);
-      rows.push(["تاريخ الإصدار", r.issued || "—"]);
-      rows.push(["تاريخ النفاذ", r.expiry || "—"]);
+      rows.push(["نوع البطاقة", "باج داخلي للعجلات", false]);
+      rows.push(["رمز التصريح", r.serial, true]);
+      rows.push([r.nameLabel || "اسم السائق", r.name, false]);
+      if (r.employeeName) rows.push(["اسم الموظف", r.employeeName, false]);
+      if (r.department) rows.push(["التشكيل الإداري", r.department, false]);
+      rows.push(["التصريح / الموقع", r.permitType || locFull, false]);
+      if (r.location && r.permitType === "مؤقت") rows.push(["الموقع المسجل", locFull, false]);
+      rows.push(["العجلة", r.vehicle || "—", false]);
+      rows.push(["لوحة العجلة", r.plate || "—", false]);
+      rows.push(["تاريخ الإصدار", issuedClean || "—", true]);
+      rows.push(["تاريخ النفاذ", expiryClean || "—", true]);
     } else {
-      rows.push(["نوع البطاقة", "تخويل دخول (A6)"]);
-      rows.push(["رمز التصريح", r.serial]);
-      rows.push([r.nameLabel || "الاسم", r.name]);
-      if (r.department) rows.push(["التشكيل الإداري", r.department]);
-      rows.push(["نوع التصريح", r.permitType || "—"]);
-      if (r.vehicle) rows.push(["العجلة", r.vehicle]);
-      if (r.plate) rows.push(["رقم اللوحة", r.plate]);
-      rows.push(["تاريخ الإصدار", r.issued || "—"]);
-      rows.push(["تاريخ النفاذ", r.expiry || "—"]);
+      rows.push(["نوع البطاقة", "تخويل دخول (A6)", false]);
+      rows.push(["رمز التصريح", r.serial, true]);
+      rows.push([r.nameLabel || "الاسم", r.name, false]);
+      if (r.department) rows.push(["التشكيل الإداري", r.department, false]);
+      rows.push(["نوع التصريح", r.permitType || "—", false]);
+      if (r.vehicle) rows.push(["العجلة", r.vehicle, false]);
+      if (r.plate) rows.push(["رقم اللوحة", r.plate, false]);
+      rows.push(["تاريخ الإصدار", issuedClean || "—", true]);
+      rows.push(["تاريخ النفاذ", expiryClean || "—", true]);
     }
 
-    rows.forEach(([lbl, val]) => {
+    rows.forEach(([lbl, val, isLtr]) => {
       const div = document.createElement("div");
       div.className = "info-row";
-      div.innerHTML = `<span class="info-lbl">${lbl}</span><span class="info-val">${val || "—"}</span>`;
+      const dirAttr = isLtr ? ' dir="ltr"' : "";
+      div.innerHTML = `<span class="info-lbl">${lbl}</span><span class="info-val"${dirAttr}>${val || "—"}</span>`;
       fieldsBox.appendChild(div);
     });
   }
