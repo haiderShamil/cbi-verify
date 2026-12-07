@@ -530,9 +530,13 @@
       const hasVehicle = Boolean(r.vehicle || r.plate);
       const companyText = r.company || r.department || "";
       const idText = r.id || r.permitType || "حسب المستمسك الرسمي";
-      const plateFull = [r.plate, r.city].filter(Boolean).join(" - ");
+      const plateClean = String(r.plate || "").trim();
+      const cityClean = String(r.city || "").trim();
+      const plateFull = (cityClean && !plateClean.includes(cityClean))
+        ? `${plateClean} - ${cityClean}`
+        : plateClean;
 
-      rows.push(["نوع البطاقة", "تخويل دخول رسمي ", false]);
+      rows.push(["نوع البطاقة", "تخويل دخول رسمي (A6)", false]);
       rows.push(["رقم التخويل", r.serial, true]);
       rows.push([r.nameLabel || "مخول دخول", r.name, false]);
       if (companyText) rows.push(["الجهة / الشركة", companyText, false]);
