@@ -527,13 +527,19 @@
       rows.push(["تاريخ الإصدار", issuedClean || "—", true]);
       rows.push(["تاريخ النفاذ", expiryClean || "—", true]);
     } else {
-      rows.push(["نوع البطاقة", "تخويل دخول (A6)", false]);
-      rows.push(["رمز التصريح", r.serial, true]);
-      rows.push([r.nameLabel || "الاسم", r.name, false]);
-      if (r.department) rows.push(["التشكيل الإداري", r.department, false]);
-      rows.push(["نوع التصريح", r.permitType || "—", false]);
-      if (r.vehicle) rows.push(["العجلة", r.vehicle, false]);
-      if (r.plate) rows.push(["رقم اللوحة", r.plate, false]);
+      const hasVehicle = Boolean(r.vehicle || r.plate);
+      const companyText = r.company || r.department || "";
+      const idText = r.id || r.permitType || "حسب المستمسك الرسمي";
+      const plateFull = [r.plate, r.city].filter(Boolean).join(" - ");
+
+      rows.push(["نوع البطاقة", "تخويل دخول رسمي (A6)", false]);
+      rows.push(["رقم التخويل", r.serial, true]);
+      rows.push([r.nameLabel || "مخول دخول", r.name, false]);
+      if (companyText) rows.push(["الجهة / الشركة", companyText, false]);
+      rows.push(["رقم الهوية / الباج", idText, false]);
+      rows.push(["نطاق التخويل", hasVehicle ? "دخول عجلة وسائق" : "دخول أشخاص (بدون عجلة)", false]);
+      if (r.vehicle) rows.push(["نوع العجلة", r.vehicle, false]);
+      if (plateFull) rows.push(["رقم اللوحة", plateFull, false]);
       rows.push(["تاريخ الإصدار", issuedClean || "—", true]);
       rows.push(["تاريخ النفاذ", expiryClean || "—", true]);
     }
